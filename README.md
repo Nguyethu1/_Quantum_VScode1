@@ -38,6 +38,26 @@ with HKDF-SHA-256, encrypts with AES-256-GCM, and signs the canonical envelope.
 Heisenberg verifies the signature before decapsulation, derives the same key,
 and decrypts. The demo confirms both secret equality and plaintext equality.
 
+## Run Quantum Room
+
+```powershell
+python demo3.py
+```
+
+Open `http://127.0.0.1:8766` and join with a username. The public room keeps a
+timestamped, ML-DSA-65-signed history in `room_history.json`, so later visitors
+can read earlier room posts. Public room posts are visible to everyone and are
+signed rather than encrypted. Click a member (including your own name) for a
+private thread. Direct messages use ML-KEM-768, HKDF-SHA-256, AES-256-GCM, and
+ML-DSA-65; the server stores encrypted envelopes, including a sender-readable
+encrypted copy, not message plaintext. Direct-message history and user keys are
+currently in memory and reset when the server stops.
+
+This remains a local educational prototype: usernames are not password
+authenticated, identities and direct-message history are not durable, and the
+development HTTP server is bound to localhost. Do not use it for sensitive or
+production communication.
+
 ## Run workflow and tamper tests
 
 ```powershell

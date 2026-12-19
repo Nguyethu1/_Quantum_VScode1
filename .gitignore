@@ -4,3 +4,5 @@ __pycache__/
 *.py[cod]
 *.pem
 keys/
+room_history.json
+room_history.tmp

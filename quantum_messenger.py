@@ -105,10 +105,17 @@ class Heisenberg:
     kem_private_key: MLKEM768PrivateKey
     signing_public_key: MLDSA65PublicKey
     name: str = "Heisenberg"
+    trusted_sender_name: str = "Schrodinger"
 
     @classmethod
-    def create(cls, signing_public_key: MLDSA65PublicKey) -> "Heisenberg":
-        return cls(MLKEM768PrivateKey.generate(), signing_public_key)
+    def create(
+        cls,
+        signing_public_key: MLDSA65PublicKey,
+        *,
+        name: str = "Heisenberg",
+        trusted_sender_name: str = "Schrodinger",
+    ) -> "Heisenberg":
+        return cls(MLKEM768PrivateKey.generate(), signing_public_key, name, trusted_sender_name)
 
     @property
     def kem_public_key(self) -> MLKEM768PublicKey:
@@ -133,7 +140,7 @@ class Heisenberg:
             raise ProtocolError("signature verification failed") from exc
         if observer:
             observer("signature_verify", (time.perf_counter_ns() - started) / 1_000_000)
-        if envelope.protocol != PROTOCOL or envelope.sender != "Schrodinger" or envelope.recipient != self.name:
+        if envelope.protocol != PROTOCOL or envelope.sender != self.trusted_sender_name or envelope.recipient != self.name:
             raise ProtocolError("unsupported protocol or unexpected sender/recipient")
 
         kem_ciphertext = _unb64(envelope.kem_ciphertext, "kem_ciphertext")
