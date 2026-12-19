@@ -1,0 +1,14 @@
+{
+  "folders": [
+	{
+		"path": "../_hackathon-prep"
+	},
+	{
+		"path": "."
+	}
+],
+  "settings": {
+    "python-envs.defaultEnvManager": "ms-python.python:venv",
+    "liveServer.settings.multiRootWorkspaceName": "_Quantum_VScode1"
+  }
+}
